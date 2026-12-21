@@ -16,8 +16,8 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:url(bg-dark.jpg)}}:root[data-theme=dark] body{background-image:url(bg-dark.jpg)}
 .wrap{min-height:100vh;padding:20px 0 28px;background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 a{color:inherit}
-.xp{position:fixed;inset:0;z-index:50;background:var(--card);pointer-events:none;overflow:hidden}
-.xo{position:fixed;z-index:51;box-sizing:border-box;border:2px solid var(--line);pointer-events:none}
+.xp{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;opacity:0}
+.xc{position:fixed;z-index:51;box-sizing:border-box;border:2px solid var(--line);background:var(--card);pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,0)}
 .xp i{position:absolute;inset:-12px;background:url(bg-light.jpg) center/cover;filter:blur(4px);opacity:0}
 .xp b{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 66%,transparent);opacity:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xp i{background-image:url(bg-dark.jpg)}}:root[data-theme=dark] .xp i{background-image:url(bg-dark.jpg)}
@@ -90,16 +90,23 @@ const park=document.querySelector('#links a[href="parking.html"]');
 park.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate)return;
   e.preventDefault();
-  const r=park.getBoundingClientRect(),W=innerWidth,H=innerHeight;
-  const x=document.createElement('div');x.className='xp';x.innerHTML='<i></i><b></b>';document.body.append(x);
-  const ease='cubic-bezier(.65,0,.25,1)',ms=550;
-  x.animate([{clipPath:`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 999px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:ms,easing:ease,fill:'forwards'});
-  const o=document.createElement('div');o.className='xo';document.body.append(o);
-  o.animate([{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',borderRadius:'999px'},{top:'0px',left:'0px',width:W+'px',height:H+'px',borderRadius:'0px',offset:.85,opacity:1},{top:'0px',left:'0px',width:W+'px',height:H+'px',borderRadius:'0px',opacity:0}],{duration:ms+120,easing:ease,fill:'forwards'});
-  for(const l of x.children)l.animate([{opacity:0},{opacity:1}],{duration:ms*.8,delay:ms*.2,easing:'ease-out',fill:'forwards'});
-  setTimeout(()=>{location.href=park.href},ms+120);
+  const r=park.getBoundingClientRect(),W=document.documentElement.clientWidth;
+  /* where the flyer sits on parking.html: 16px page padding, 44px back button + 16px gap, max 816px wide, 816x1464 sheet */
+  const sw=Math.min(816,W-32),sl=(W-sw)/2,st=76,sh=sw*1464/816;
+  const x=document.createElement('div');x.className='xp';x.innerHTML='<i></i><b></b>';
+  const c=document.createElement('div');c.className='xc';
+  document.body.append(x,c);
+  const ease='cubic-bezier(.65,0,.25,1)',ms=600;
+  x.animate([{opacity:0},{opacity:1}],{duration:ms*.7,easing:'ease-out',fill:'forwards'});
+  for(const l of x.children)l.style.opacity=1;
+  c.animate([
+    {top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',borderRadius:'999px',background:getComputedStyle(park).backgroundColor,borderColor:getComputedStyle(park).borderColor,boxShadow:'0 10px 40px rgba(0,0,0,0)'},
+    {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:'#E6E2DC',offset:.8,borderColor:getComputedStyle(park).borderColor},
+    {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:'#E6E2DC',borderColor:'rgba(0,0,0,0)',boxShadow:'0 10px 40px rgba(0,0,0,.18)'}
+  ],{duration:ms,easing:ease,fill:'forwards'});
+  setTimeout(()=>{location.href=park.href},ms+40);
 });
-addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.xp,.xo').forEach(n=>n.remove())});
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.xp,.xc').forEach(n=>n.remove())});
 }
 </script>
 </body>

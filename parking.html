@@ -17,11 +17,11 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
 .back:focus-visible{outline:3px solid #8A5A2E;outline-offset:3px}
 .top{max-width:816px;margin:0 auto 16px}
-.sheet{max-width:816px;margin:0 auto;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.sheet{max-width:816px;margin:0 auto;position:relative;background:#E6E2DC;aspect-ratio:816/1464;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .top{animation:fade .5s ease-out .1s both}
-.sheet{animation:rise .6s cubic-bezier(.2,.7,.2,1) .2s both}
-@media (prefers-reduced-motion:reduce){.top,.sheet{animation:none}}
+.sheet>div{animation:fade .45s ease-out .05s both}
+@media (prefers-reduced-motion:reduce){.top,.sheet>div{animation:none}}
 .sheet>div{position:absolute;top:0;left:0;transform-origin:0 0}
 </style>
 </head>
@@ -29,7 +29,7 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 <div class="wrap">
 <div class="top"><a class="back" href="./">← Back to links</a></div>
 <div class="sheet" id="sheet">
-<div style="width: 816px; box-sizing: border-box; background: #E6E2DC; font-family: 'Poppins', system-ui, sans-serif; color: #3A3533; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 816px; height: 1464px; box-sizing: border-box; background: #E6E2DC; font-family: 'Poppins', system-ui, sans-serif; color: #3A3533; display: flex; flex-direction: column; overflow: hidden">
 
   <header style="margin: 0 56px; padding: 56px 0 32px; display: flex; align-items: center; gap: 36px; border-bottom: 2px solid #3A3533">
     <img src="favicon.svg" alt="Iron Knights logo" style="width: 140px; height: 160px; object-fit: contain; flex-shrink: 0">
