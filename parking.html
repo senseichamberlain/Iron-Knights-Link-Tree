@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saturday parking · Iron Knights</title>
-<meta name="claude:search" content="Saturday parking and bus flyer for the Iron Knights Chess Club at Two-Bit Bistro in Ogden: where to park and which buses and train to take. Warm gray paper look matching the club's link page.">
+<title>Parking · Iron Knights</title>
+<meta name="claude:search" content="Saturday and Thursday parking and bus flyer for the Iron Knights Chess Club at Two-Bit Bistro and the Weber County Main Library in Ogden: where to park and which buses and train to take. Warm gray paper look matching the club's link page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
 .back:focus-visible{outline:3px solid #8A5A2E;outline-offset:3px}
 .top{max-width:816px;margin:0 auto 16px}
-.sheet{max-width:816px;margin:0 auto;aspect-ratio:816/1056;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.sheet{max-width:816px;margin:0 auto;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
 .sheet>div{position:absolute;top:0;left:0;transform-origin:0 0}
 </style>
 </head>
@@ -25,7 +25,7 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 <div class="wrap">
 <div class="top"><a class="back" href="./">← Back to links</a></div>
 <div class="sheet" id="sheet">
-<div style="width: 816px; height: 1056px; box-sizing: border-box; background: #E6E2DC; font-family: 'Poppins', system-ui, sans-serif; color: #3A3533; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 816px; box-sizing: border-box; background: #E6E2DC; font-family: 'Poppins', system-ui, sans-serif; color: #3A3533; display: flex; flex-direction: column; overflow: hidden">
 
   <header style="margin: 0 56px; padding: 56px 0 32px; display: flex; align-items: center; gap: 36px; border-bottom: 2px solid #3A3533">
     <img src="favicon.svg" alt="Iron Knights logo" style="width: 140px; height: 160px; object-fit: contain; flex-shrink: 0">
@@ -40,7 +40,7 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
     <p style="margin: 0; font-size: 26px; font-weight: 500; color: #3A3533">2510 Washington Blvd · corner of 25th St</p>
   </div>
 
-  <div style="padding: 32px 56px 36px; flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+  <div style="padding: 32px 56px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
     <section style="background: #F2EFEA; border: 2px solid #3A3533; border-radius: 24px; padding: 36px 30px; display: flex; flex-direction: column; justify-content: space-around; gap: 24px">
       <div style="display: flex; align-items: center; gap: 12px">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3A3533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M9 17V7h4a3 3 0 0 1 0 6H9"></path></svg>
@@ -70,16 +70,23 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
     </section>
   </div>
 
-  <footer style="margin: 0 56px 44px; padding-top: 18px; border-top: 2px solid #3A3533; display: flex; justify-content: center">
-    <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; color: #3A3533">Look for the blue awning</p>
-  </footer>
+  <div style="margin: 0 56px; border-top: 2px solid #3A3533"></div>
+  <div style="padding: 32px 56px 0; display: flex; flex-direction: column; gap: 4px">
+    <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase">Thursday Parking</p>
+    <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 46px; font-weight: 400; text-transform: uppercase">Main Branch Library</p>
+    <p style="margin: 0; font-size: 26px; font-weight: 500">2464 Jefferson Ave · 6–8 PM</p>
+  </div>
+  <div style="padding: 32px 56px 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+    <section style="background: #F2EFEA; border: 2px solid #3A3533; border-radius: 24px; padding: 32px 30px; display: flex; flex-direction: column; gap: 22px"><div style="display: flex; align-items: center; gap: 12px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3A3533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M9 17V7h4a3 3 0 0 1 0 6H9"></path></svg><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 48px; font-weight: 400; text-transform: uppercase; color: #3A3533">Park</h2></div><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15">Library lot</p><p style="margin: 0; font-size: 23px; font-weight: 500; color: #5E5753">North side of the building</p></div></section>
+    <section style="background: #F2EFEA; border: 2px solid #3A3533; border-radius: 24px; padding: 32px 30px; display: flex; flex-direction: column; gap: 22px"><div style="display: flex; align-items: center; gap: 12px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3A3533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"></rect><path d="M4 11h16M8 21l1-4M16 21l-1-4"></path><circle cx="8" cy="14" r="0.5"></circle><circle cx="16" cy="14" r="0.5"></circle></svg><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 48px; font-weight: 400; text-transform: uppercase; color: #3A3533">Ride</h2></div><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15">Jefferson Ave stop</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px"><span style="border: 2px solid #3A3533; border-radius: 999px; padding: 2px 12px; font-size: 20px; font-weight: 600">OGX</span><span style="border: 2px solid #3A3533; border-radius: 999px; padding: 2px 12px; font-size: 20px; font-weight: 600">603</span></div></div></section>
+  </div>
 </div>
 </div>
 </div>
 <script>
 {
 const sheet=document.getElementById('sheet'),flyer=sheet.firstElementChild;
-const fit=()=>{flyer.style.transform='scale('+(sheet.clientWidth/816)+')'};
+const fit=()=>{const k=sheet.clientWidth/816;flyer.style.transform='scale('+k+')';sheet.style.height=flyer.offsetHeight*k+'px'};
 const ro=new ResizeObserver(fit);ro.observe(sheet);fit();
 }
 </script>
