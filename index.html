@@ -105,7 +105,7 @@ park.addEventListener('click',e=>{
     {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:bg,borderColor:bd}
   ],{duration:ms,easing:ease,fill:'forwards'});
   grow.onfinish=()=>{
-    const fade=c.animate([{background:bg,borderColor:bd,boxShadow:'0 10px 40px rgba(0,0,0,0)'},{background:'#E6E2DC',borderColor:'rgba(0,0,0,0)',boxShadow:'0 10px 40px rgba(0,0,0,.18)'}],{duration:350,easing:'ease-in-out',fill:'forwards'});
+    const fade=c.animate([{background:bg,borderColor:bd,boxShadow:'0 10px 40px rgba(0,0,0,0)'},{background:'#302B28',borderColor:'rgba(0,0,0,0)',boxShadow:'0 10px 40px rgba(0,0,0,.18)'}],{duration:350,easing:'ease-in-out',fill:'forwards'});
     fade.onfinish=()=>{location.href=park.href};
   };
 });
