@@ -16,6 +16,10 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:url(bg-dark.jpg)}}:root[data-theme=dark] body{background-image:url(bg-dark.jpg)}
 .wrap{min-height:100vh;padding:20px 0 28px;background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 a{color:inherit}
+.xp{position:fixed;inset:0;z-index:50;background:var(--card);pointer-events:none;overflow:hidden}
+.xp i{position:absolute;inset:-12px;background:url(bg-light.jpg) center/cover;filter:blur(4px);opacity:0}
+.xp b{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 66%,transparent);opacity:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .xp i{background-image:url(bg-dark.jpg)}}:root[data-theme=dark] .xp i{background-image:url(bg-dark.jpg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -81,6 +85,18 @@ const links=[
 ['Donate','https://venmo.com/code?user_id=3518912499025356771','heart']
 ];
 document.getElementById('links').innerHTML=links.map(([t,u,i,c])=>`<a class="${c||''}" href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${t}</b></a>`).join('');
+const park=document.querySelector('#links a[href="parking.html"]');
+park.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate)return;
+  e.preventDefault();
+  const r=park.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const x=document.createElement('div');x.className='xp';x.innerHTML='<i></i><b></b>';document.body.append(x);
+  const ease='cubic-bezier(.65,0,.25,1)',ms=550;
+  x.animate([{clipPath:`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 999px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:ms,easing:ease,fill:'forwards'});
+  for(const l of x.children)l.animate([{opacity:0},{opacity:1}],{duration:ms*.8,delay:ms*.2,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{location.href=park.href},ms+30);
+});
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.xp').forEach(n=>n.remove())});
 }
 </script>
 </body>

@@ -18,6 +18,10 @@ body{margin:0;min-height:100vh;background:var(--bg) url(bg-light.jpg) center/cov
 .back:focus-visible{outline:3px solid #8A5A2E;outline-offset:3px}
 .top{max-width:816px;margin:0 auto 16px}
 .sheet{max-width:816px;margin:0 auto;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.top{animation:fade .5s ease-out .1s both}
+.sheet{animation:rise .6s cubic-bezier(.2,.7,.2,1) .2s both}
+@media (prefers-reduced-motion:reduce){.top,.sheet{animation:none}}
 .sheet>div{position:absolute;top:0;left:0;transform-origin:0 0}
 </style>
 </head>
