@@ -96,12 +96,12 @@ park.addEventListener('click',e=>{
   const x=document.createElement('div');x.className='xp';x.innerHTML='<i></i><b></b>';
   const c=document.createElement('div');c.className='xc';
   document.body.append(x,c);
-  const ease='cubic-bezier(.65,0,.25,1)',ms=600;
+  const ease='cubic-bezier(.65,0,.25,1)',ms=700;
   x.animate([{opacity:0},{opacity:1}],{duration:ms*.7,easing:'ease-out',fill:'forwards'});
   for(const l of x.children)l.style.opacity=1;
   c.animate([
     {top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',borderRadius:'999px',background:getComputedStyle(park).backgroundColor,borderColor:getComputedStyle(park).borderColor,boxShadow:'0 10px 40px rgba(0,0,0,0)'},
-    {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:'#E6E2DC',offset:.8,borderColor:getComputedStyle(park).borderColor},
+    {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:getComputedStyle(park).backgroundColor,offset:.82,borderColor:getComputedStyle(park).borderColor},
     {top:st+'px',left:sl+'px',width:sw+'px',height:sh+'px',borderRadius:'12px',background:'#E6E2DC',borderColor:'rgba(0,0,0,0)',boxShadow:'0 10px 40px rgba(0,0,0,.18)'}
   ],{duration:ms,easing:ease,fill:'forwards'});
   setTimeout(()=>{location.href=park.href},ms+40);
